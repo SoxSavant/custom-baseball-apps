@@ -5,7 +5,7 @@ Interactive Streamlit applications for creating customizable MLB leaderboards, p
 🌐 **Website:** [soxsavant.com](https://soxsavant.com)
 
 ## Overview
-This repository includes each of the interactive analytics tools on SoxSavant. There were originally seperate apps for hitters and pitchers, but the apps were combined into `c_` files with built-in **Hitting / Pitching toggles**—allowing users to switch between player types within a single app. The original apps have been kept for continuity purposes. Many apps include both a **Graphic** and **Database** mode, allowing one to create a visual showing the top 10 players, or sift through all the players that qualify.
+This repository includes each of the interactive analytics tools on SoxSavant. There were originally separate apps for hitters and pitchers, but the apps were combined into `c_` files with built-in **Hitting / Pitching toggles**—allowing users to switch between player types within a single app. The original apps have been kept for continuity purposes. Many apps include both a **Graphic** and **Database** mode, allowing one to create a visual showing the top 10 players, or sift through all the players that qualify.
 
 ## Featured Applications
 * **Custom Leaderboards (`c_leaderboard.py`):** Filter players in one stat by year, position, team, etc.
