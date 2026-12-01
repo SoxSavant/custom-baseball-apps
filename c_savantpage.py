@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from io import BytesIO
 import unicodedata
+from matplotlib.figure import Figure
 
 
 st.set_page_config(page_title="Custom Savant Page", layout="wide", page_icon="⚾")
@@ -474,7 +475,8 @@ with right_col:
     FOOTER_H = 0.45
     fig_height = TITLE_H + n * ROW_H + FOOTER_H
 
-    fig, ax = plt.subplots(figsize=(7.5, fig_height))
+    fig = Figure(figsize=(7.5, fig_height))
+    ax = fig.subplots()
 
     ax_bottom = FOOTER_H / fig_height
     ax_top    = 1 - TITLE_H / fig_height
@@ -525,10 +527,13 @@ with right_col:
     ax.invert_yaxis()
     ax.axis("off")
 
-    st.pyplot(fig, width='stretch', clear_figure=False)
+    png_buffer = BytesIO()
+    fig.savefig(png_buffer, format="png", dpi=200, bbox_inches="tight", pad_inches=0.25)
+    png_buffer.seek(0)
+    st.image(png_buffer, width="stretch")
 
     pdf_buffer = BytesIO()
-    fig.savefig(pdf_buffer, format="pdf", bbox_inches="tight", pad_inches=0.25, dpi=300)
+    fig.savefig(pdf_buffer, format="pdf", bbox_inches="tight", pad_inches=0.25)
     pdf_buffer.seek(0)
     st.download_button(
         "Download as PDF",
@@ -536,4 +541,3 @@ with right_col:
         file_name=f"{player_name.replace(' ', '_')}_{year}_savant.pdf",
         mime="application/pdf",
     )
-    plt.close(fig)
