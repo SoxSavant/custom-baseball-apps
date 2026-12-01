@@ -526,11 +526,14 @@ with right_col:
     ax.set_ylim(-0.5, n - 0.5)
     ax.invert_yaxis()
     ax.axis("off")
-
+    import base64
     png_buffer = BytesIO()
     fig.savefig(png_buffer, format="png", dpi=200, bbox_inches="tight", pad_inches=0.25)
-    png_buffer.seek(0)
-    st.image(png_buffer, width="stretch")
+    b64 = base64.b64encode(png_buffer.getvalue()).decode()
+    st.markdown(
+        f'<img src="data:image/png;base64,{b64}" style="width:100%; height:auto;" />',
+        unsafe_allow_html=True,
+    )
 
     pdf_buffer = BytesIO()
     fig.savefig(pdf_buffer, format="pdf", bbox_inches="tight", pad_inches=0.25)
