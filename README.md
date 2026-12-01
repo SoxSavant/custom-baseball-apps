@@ -17,4 +17,4 @@ This repository includes each of the interactive analytics tools on SoxSavant. T
 ## Tech Stack
 * **Frontend / App Framework:** Python, Streamlit
 * **Data Processing & Visualization:** Pandas, NumPy, Matplotlib / Plotly
-* **Data Pipeline:** Automated daily updates pulled from AWS S3 (processed via AWS Lambda & EventBridge)
+* **Data Pipeline:** Automated daily updates pulled from AWS S3 (processed with AWS Lambda & EventBridge)
