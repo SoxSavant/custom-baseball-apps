@@ -208,7 +208,7 @@ with meta_col:
         unsafe_allow_html=True,
     )
 
-# ---- mode toggle (drives everything below) ----
+
 mode = st.radio("Type", ["Hitting", "Pitching"], horizontal=True, key="cc_mode", label_visibility="collapsed")
 is_hitting = (mode == "Hitting")
 U = h_utils if is_hitting else p_utils
