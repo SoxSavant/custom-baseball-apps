@@ -1,6 +1,7 @@
 from playwright.sync_api import sync_playwright
 import re
 import sys
+import time
 APPS = [
     "https://hitter-league-leaders.streamlit.app/",
     "https://pitcher-league-leaders.streamlit.app/",
@@ -28,6 +29,19 @@ APPS = [
 
 ]
 
+def app_rendered(page):
+    return any(
+        f.locator('[data-testid="stAppViewContainer"]').count() > 0
+        for f in page.frames
+    )
+
+def wait_for_app(page, timeout_ms):
+    deadline = time.time() + timeout_ms / 1000
+    while time.time() < deadline:
+        if app_rendered(page):
+            return True
+        page.wait_for_timeout(1000)
+    return False
 
 def wake_app(page, url):
     print(f"Visiting {url}...")
@@ -41,10 +55,11 @@ def wake_app(page, url):
                 print("  App was asleep -> clicking wake button...")
                 btn.first.click()
                 break
-        else:
-            print("  No wake button found.")
 
-        page.wait_for_selector('[data-testid="stAppViewContainer"]', timeout=60000)
+        if not wait_for_app(page, 60000):
+            print(f"  Frames seen: {[f.url for f in page.frames]}")
+            raise RuntimeError("app container never appeared")
+
         page.wait_for_timeout(3000)
         print(f"  OK: {url}")
         return True
