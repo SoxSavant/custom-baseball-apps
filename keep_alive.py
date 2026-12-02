@@ -3,9 +3,7 @@ import re
 import sys
 import time
 APPS = [
-    "https://hitter-league-leaders.streamlit.app/",
-    "https://pitcher-league-leaders.streamlit.app/",
-
+ 
     "https://compositedatabase.streamlit.app/",
     "https://compositedatabase2.streamlit.app/",
 
@@ -72,7 +70,13 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
-        results = [wake_app(page, app) for app in APPS]
+        results = []
+        for app in APPS:
+            ok = wake_app(page, app)
+            if not ok:
+                print(f"  Retrying {app}...")
+                ok = wake_app(page, app)
+            results.append(ok)
         browser.close()
     if not all(results):
         sys.exit(1)
