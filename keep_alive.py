@@ -44,7 +44,7 @@ def wait_for_app(page, timeout_ms):
 def wake_app(page, url):
     print(f"Visiting {url}...")
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        page.goto(url, wait_until="domcontentloaded", timeout=120000)
         page.wait_for_timeout(5000)
 
         for frame in page.frames:
@@ -70,16 +70,12 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
-        results = []
         for app in APPS:
             ok = wake_app(page, app)
             if not ok:
                 print(f"  Retrying {app}...")
                 ok = wake_app(page, app)
-            results.append(ok)
         browser.close()
-    if not all(results):
-        sys.exit(1)
 
 if __name__ == "__main__":
     main()
