@@ -26,8 +26,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-chromium
 
-      - name: Install Playwright browser (if not cached)
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+      - name: Install Playwright browser
         run: playwright install --with-deps chromium
 
       - name: Install system deps (cache hit)
