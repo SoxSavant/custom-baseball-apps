@@ -68,6 +68,7 @@ def wake_app(page, url):
         return False
 
 def main():
+    print(f"Apps to visit: {len(APPS)}")
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
